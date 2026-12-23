@@ -24,13 +24,16 @@ def test_parse_snapshot(snapshot: str, expected: tuple) -> None:
 @pytest.mark.parametrize(
     'pre, expected',
     [
+        ('1.13-pre10', (13, 0, 10)),
         ('1.21-pre1', (21, 0, 1)),
         ('1.21-pre2', (21, 0, 2)),
-        ('1.21.1-pre1', (21, 1, 1)),
-        ('1.21.1-pre2', (21, 1, 2)),
+        ('1.21.2-pre1', (21, 2, 1)),
+        ('1.21.2-pre2', (21, 2, 2)),
         ('26.1-pre-1', (26, 1, 1)),
         ('26.1-pre-2', (26, 1, 2)),
         ('26.2-pre-1', (26, 2, 1)),
+        ('26.4-pre-10', (26, 4, 10)),  # Fake version to future-proof matching.
+        ('26.4.1-pre-10', (26, 4, 10)),  # Fake version to future-proof matching.
     ],
 )
 def test_parse_pre(pre: str, expected: tuple) -> None:
@@ -41,12 +44,14 @@ def test_parse_pre(pre: str, expected: tuple) -> None:
     'rc, expected',
     [
         ('1.21-rc1', (21, 0, 1)),
-        ('1.21-rc2', (21, 0, 2)),
+        ('1.19-rc2', (19, 0, 2)),
         ('1.21.1-rc1', (21, 1, 1)),
-        ('1.21.1-rc2', (21, 1, 2)),
+        ('1.21.2-rc2', (21, 2, 2)),
         ('26.1-rc-1', (26, 1, 1)),
         ('26.1-rc-2', (26, 1, 2)),
         ('26.2-rc-1', (26, 2, 1)),
+        ('26.4.1-rc-4', (26, 4, 4)),
+        ('26.4.1-rc-10', (26, 4, 10)),  # Fake version to future-proof matching.
     ],
 )
 def test_parse_rc(rc: str, expected: tuple) -> None:
