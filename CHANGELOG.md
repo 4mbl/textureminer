@@ -21,6 +21,7 @@ All notable changes to this project will be documented in this file.
 - Fix missing acacia slab textures in Bedrock previews with incomplete terrain mappings.
 - Fix incorrect latest Bedrock stable when third segment of the version is equal or greater than 100, for example v1.21.130.3.
 - Fix crash with wool stairs and slabs when using Java 26.3-snapshot-1 or later.
+- Fix crashes when using Java hotfix release candidates such as 26.4.1-rc-4.
 
 ### Removed
 

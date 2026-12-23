@@ -270,8 +270,9 @@ class Java(Edition):
 
             return int(parts[1]), 0, int(build)
 
-        year, drop, build = version.replace('pre-', '').replace('-', '.').split('.')
-        return int(year), int(drop), int(build)
+        update, build = version.split('-pre-')
+        year, drop = Java.parse_stable(update)
+        return year, drop, int(build)
 
     @staticmethod
     def is_rc(version: str) -> bool:
@@ -311,8 +312,9 @@ class Java(Edition):
 
             return int(parts[1]), 0, int(build)
 
-        year, drop, build = version.replace('rc-', '').replace('-', '.').split('.')
-        return int(year), int(drop), int(build)
+        update, build = version.split('-rc-')
+        year, drop = Java.parse_stable(update)
+        return year, drop, int(build)
 
     @staticmethod
     def is_stable(version: str) -> bool:

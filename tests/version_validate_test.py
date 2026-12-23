@@ -30,27 +30,38 @@ def test_validate_bedrock_valid(
         ('24w21b', EditionType.JAVA, None, True),
         ('1.21.0-pre1', EditionType.JAVA, None, True),
         ('1.21.0-pre2', EditionType.JAVA, None, True),
+        ('1.13-pre10', EditionType.JAVA, None, True),
         ('1.21.0-rc1', EditionType.JAVA, None, True),
         ('1.21.0-rc2', EditionType.JAVA, None, True),
         ('1.21.0', EditionType.JAVA, None, True),
         ('26.1-snapshot-1', EditionType.JAVA, None, True),
         ('26.1-pre-1', EditionType.JAVA, None, True),
+        ('26.4-pre-10', EditionType.JAVA, None, True),  # Future-proof (fake)
         ('26.1-rc-1', EditionType.JAVA, None, True),
+        ('26.4.1-rc-4', EditionType.JAVA, None, True),
         ('26.1', EditionType.JAVA, None, True),
         ('26.1.1', EditionType.JAVA, None, True),
+        ('26.4.1-pre-10', EditionType.JAVA, None, True),  # Future-proof (fake)
+        ('26.4.1-rc-4', EditionType.JAVA, None, True),
+        ('26.4.1-rc-10', EditionType.JAVA, None, True),  # Future-proof (fake)
         #
         ('24w21a', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
         ('24w21b', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
         ('1.21.0-pre1', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
         ('1.21.0-pre2', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
+        ('1.13-pre10', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
         ('1.21.0-rc1', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
         ('1.21.0-rc2', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
         ('1.21.0', EditionType.JAVA, VersionType.STABLE, True),
         ('26.1-snapshot-1', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
         ('26.1-pre-1', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
+        ('26.4-pre-10', EditionType.JAVA, VersionType.EXPERIMENTAL, True),  # Future-proof (fake)
         ('26.1-rc-1', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
         ('26.1', EditionType.JAVA, VersionType.STABLE, True),
         ('26.1.1', EditionType.JAVA, VersionType.STABLE, True),
+        ('26.4.1-pre-10', EditionType.JAVA, VersionType.EXPERIMENTAL, True),  # Future-proof (fake)
+        ('26.4.1-rc-4', EditionType.JAVA, VersionType.EXPERIMENTAL, True),
+        ('26.4.1-rc-10', EditionType.JAVA, VersionType.EXPERIMENTAL, True),  # Future-proof (fake)
     ],
 )
 def test_validate_java_valid(
@@ -79,6 +90,8 @@ def test_validate_bedrock_invalid(
         ('invalid.foo', EditionType.JAVA, None, False),
         ('invalid.foo', EditionType.JAVA, VersionType.EXPERIMENTAL, False),
         ('invalid.foo', EditionType.JAVA, VersionType.STABLE, False),
+        ('26.4.1-rc-', EditionType.JAVA, VersionType.EXPERIMENTAL, False),
+        ('26.4.1-pre-', EditionType.JAVA, VersionType.EXPERIMENTAL, False),
     ],
 )
 def test_validate_java_invalid(
