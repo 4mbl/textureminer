@@ -8,6 +8,7 @@
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
+- [Development](#development)
 - [Usage](#usage)
 - [Supported Versions](#supported-versions)
 
@@ -35,6 +36,17 @@ python3 -m pip install --upgrade textureminer
 ```
 
 After installing the package, `textureminer` will be available as a command line tool.
+
+## Development
+
+```bash
+uv sync --locked
+uv run --locked pytest tests
+uv run --locked ruff format --check .
+uv run --locked ruff check . --extend-exclude=tests
+uv run --locked mypy src/
+uv build
+```
 
 ## Usage
 
