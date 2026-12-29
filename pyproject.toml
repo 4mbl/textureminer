@@ -73,4 +73,4 @@ inline-quotes = "single"
 pythonpath = ["src"]
 
 [tool.uv]
-required-version = ">=0.13.0"
+required-version = "==0.14.0"
